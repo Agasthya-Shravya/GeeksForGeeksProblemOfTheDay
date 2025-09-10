@@ -1,0 +1,25 @@
+class Solution {
+    // Function to merge the arrays.
+    public void mergeArrays(int a[], int b[]) {
+        int n = a.length;
+        int m = b.length;
+
+        // Start comparing elements from the end of `a` and the beginning of `b`
+        int i = n - 1, j = 0;
+
+        while (i >= 0 && j < m) {
+            // Swap if the element in `a` is greater than the element in `b`
+            if (a[i] > b[j]) {
+                int temp = a[i];
+                a[i] = b[j];
+                b[j] = temp;
+            }
+            i--;
+            j++;
+        }
+
+        // Sort both arrays again to ensure overall order
+        Arrays.sort(a);
+        Arrays.sort(b);
+    }
+}
